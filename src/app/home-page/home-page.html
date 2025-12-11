@@ -4,8 +4,19 @@
   <h1 class="title">Spotify Trivia Game</h1>
 
   <div class="difficulty-buttons">
-    <app-button difficultyLevel="Easy"></app-button>
-    <app-button difficultyLevel="Medium"></app-button>
-    <app-button difficultyLevel="Hard"></app-button>
+    <app-button
+      difficultyLevel="Easy"
+      (click)="startGame('easy')"
+    ></app-button>
+
+    <app-button
+      difficultyLevel="Medium"
+      (click)="startGame('medium')"
+    ></app-button>
+
+    <app-button
+      difficultyLevel="Hard"
+      (click)="startGame('hard')"
+    ></app-button>
   </div>
 </div>
