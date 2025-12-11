@@ -1,0 +1,9 @@
+<div *ngIf="!accessToken">
+  <h1>Spotify Trivia</h1>
+  <button (click)="login()">Login with Spotify</button>
+</div>
+
+<div *ngIf="accessToken">
+  <h2>Login Successful!</h2>
+  <p>Your access token is: {{ accessToken }}</p>
+</div>
