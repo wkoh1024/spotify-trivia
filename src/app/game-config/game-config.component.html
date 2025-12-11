@@ -1,9 +1,15 @@
-<div *ngIf="!accessToken">
-  <h1>Spotify Trivia</h1>
-  <button (click)="login()">Login with Spotify</button>
-</div>
+<div class="game-config-container">
+  <button routerLink="">🏠 Home</button>
+  <h1>Config Page</h1>
+  <div class="game-mode">
+    <h3 *ngIf="user">Logged in as {{ user.display_name }}</h3>
+    <h2>Game Modes</h2>
+    <button (click)="getUSATop50()">USAs' Top 50</button>
+    <button (click)="getUserSavedSongs()">Personal Playlist (Login with Spotify)</button>
+  </div>
+  <div class="sound-effects">
+    <h2>Sound Effects</h2>
+    <input type="checkbox" id="myToggle" />
+  </div>
 
-<div *ngIf="accessToken">
-  <h2>Login Successful!</h2>
-  <p>Your access token is: {{ accessToken }}</p>
 </div>
