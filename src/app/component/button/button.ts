@@ -8,5 +8,7 @@ import { Component, Input } from '@angular/core';
 })
 export class Button {
   @Input() difficultyLevel: string = '';
+  @Input() cssClass: string = '';
+  @Input() buttonText: string = '';
 
 }

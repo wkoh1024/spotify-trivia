@@ -1,5 +1,5 @@
 
-.difficulty-btn {
+button {
   padding: 1.5rem 3rem;
   font-size: 1.25rem;
   font-weight: bold;
@@ -17,22 +17,22 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-.difficulty-btn.Easy {
+.difficulty-btn.easy {
   background: linear-gradient(135deg, #4CAF50, #45a049);
   color: white;
 }
 
-.difficulty-btn.Medium {
+.difficulty-btn.medium {
   background: linear-gradient(135deg, #FF9800, #F57C00);
   color: white;
 }
 
-.difficulty-btn.Hard {
+.difficulty-btn.hard {
   background: linear-gradient(135deg, #F44336, #D32F2F);
   color: white;
 }
 
-.difficulty-btn.Easy:hover {
+.difficulty-btn.easy:hover {
   background: linear-gradient(135deg, #45a049, #3d8b40);
 }
 
