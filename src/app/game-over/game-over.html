@@ -1,0 +1,16 @@
+<div class="game-over-container">
+  <h1>Game Over</h1>
+
+  <p>Your final score: <strong>{{ score }}</strong></p>
+  <p>Mode: {{ mode }}</p>
+
+  <label class="name-label">
+    Enter your name:
+    <input [(ngModel)]="playerName" placeholder="Your name" />
+  </label>
+
+  <div class="buttons">
+    <button (click)="saveScore()">Save to Leaderboard</button>
+    <button (click)="playAgain()">Play Again</button>
+  </div>
+</div>
