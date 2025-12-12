@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { GameStateService } from '../services/game-state.service';
 import { LeaderboardService } from '../services/leaderboard.service';
 import { LeaderboardEntry } from '../models/leaderboard-entry';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-game-over',
@@ -19,7 +20,8 @@ export class GameOver {
   constructor(
     private gameState: GameStateService,
     private leaderboardService: LeaderboardService,
-    private router: Router
+    private router: Router,
+    private soundService: SoundService
   ) {}
 
   get score(): number {
@@ -31,6 +33,7 @@ export class GameOver {
   }
 
   saveScore(): void {
+    this.soundService.playClick();
     const entry: LeaderboardEntry = {
       name: this.playerName || 'Anonymous',
       score: this.score,
@@ -43,6 +46,7 @@ export class GameOver {
   }
 
   playAgain(): void {
+    this.soundService.playClick();
     this.router.navigate(['/']);
   }
 }

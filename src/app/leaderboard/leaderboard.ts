@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { RouterModule } from '@angular/router';         
+import { RouterModule } from '@angular/router';
 import { LeaderboardService } from '../services/leaderboard.service';
 import { LeaderboardEntry } from '../models/leaderboard-entry';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-leaderboard',
@@ -14,14 +15,22 @@ import { LeaderboardEntry } from '../models/leaderboard-entry';
 export class Leaderboard implements OnInit {
   entries: LeaderboardEntry[] = [];
 
-  constructor(private leaderboardService: LeaderboardService) {}
+  constructor(
+    private leaderboardService: LeaderboardService,
+    private soundService: SoundService
+  ) {}
 
   ngOnInit(): void {
     this.entries = this.leaderboardService.getEntries();
   }
 
   clearLeaderboard(): void {
+    this.soundService.playClick();
     this.leaderboardService.clear();
     this.entries = [];
+  }
+
+  playClickSound(): void {
+    this.soundService.playClick();
   }
 }

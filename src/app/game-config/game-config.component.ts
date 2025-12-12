@@ -4,7 +4,7 @@ import { RouterLink, Router } from '@angular/router';
 import { ConfigService } from '../services/config.service';
 import { GameMode } from '../services/game-state.service';
 import { SpotifyService } from '../services/spotify.service';
-import { SpotifyMode } from '../services/spotify.service';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-game-config',
@@ -21,9 +21,9 @@ export class GameConfigComponent implements OnInit {
   constructor(
     private configService: ConfigService,
     private spotify: SpotifyService,
-    private router: Router
+    private router: Router,
+    private soundService: SoundService
   ) {}
-
 
   ngOnInit(): void {
     const userData = localStorage.getItem('spotify_user');
@@ -32,10 +32,24 @@ export class GameConfigComponent implements OnInit {
     }
   }
 
+  getSoundEnabled() {
+    return this.configService.getConfig().soundEnabled;
+  }
+
+  toggleSoundEffects() {
+    let isSoundEnabled = this.configService.getConfig().soundEnabled;
+    this.configService.updateConfig({ soundEnabled: !isSoundEnabled });
+    this.soundService.playClick();
+    console.log(this.configService.getConfig());
+  }
+
+  playClickSound() {
+    this.soundService.playClick();
+  }
 
   async getUserSavedSongs(): Promise<any[]> {
     this.accessToken = localStorage.getItem('spotify_access_token');
-    
+
     if (!this.accessToken) {
       return [];
     }
@@ -48,7 +62,6 @@ export class GameConfigComponent implements OnInit {
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
         return [];
       }
 
@@ -58,16 +71,14 @@ export class GameConfigComponent implements OnInit {
 
       const items = data.items || [];
 
-    this.spotify.saveRawItemsForMode('liked-songs', items);
+      this.spotify.saveRawItemsForMode('liked-songs', items);
 
-    //update mode
-    this.updateConfigMode('liked-songs');
+      //update mode
+      this.updateConfigMode('liked-songs');
 
-    this.router.navigate(['/']);
+      this.router.navigate(['/']);
 
-    return items;
-
-      return data.items || [];
+      return items;
     } catch (error) {
       return [];
     }
@@ -76,7 +87,7 @@ export class GameConfigComponent implements OnInit {
   async getUSATop50(): Promise<any[]> {
     try {
       this.accessToken = localStorage.getItem('spotify_access_token');
-      
+
       if (!this.accessToken) {
         return [];
       }
@@ -98,6 +109,10 @@ export class GameConfigComponent implements OnInit {
         const formattedTracks = tracks.map((track: any) => ({ track }));
 
         this.spotify.saveRawItemsForMode('top-50', formattedTracks);
+
+        this.updateConfigMode('top-50');
+
+        this.router.navigate(['/']);
 
         return formattedTracks;
       } else {
@@ -129,6 +144,5 @@ export class GameConfigComponent implements OnInit {
     });
 
     console.log('Config mode set to', mode, 'full config:', this.configService.getConfig());
-}
-
+  }
 }

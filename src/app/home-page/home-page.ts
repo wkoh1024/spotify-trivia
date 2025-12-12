@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Button } from '../component/button/button';
 import { ConfigService } from '../services/config.service';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-home-page',
@@ -19,7 +20,8 @@ export class HomePage implements OnInit {
   
   constructor(
     private router: Router,
-    private configService: ConfigService
+    private configService: ConfigService,
+    private soundService: SoundService
   ) {}
   
   async ngOnInit() {
@@ -53,6 +55,10 @@ export class HomePage implements OnInit {
     this.configService.updateConfig({ numQuestions });
 
     this.router.navigate(['/trivia']);
+  }
+
+  playClickSound(): void {
+    this.soundService.playClick();
   }
 
   private generateCodeVerifier(): string {
