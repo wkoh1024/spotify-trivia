@@ -17,22 +17,22 @@ button {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-.difficulty-btn.easy {
+.difficulty-btn.Easy {
   background: linear-gradient(135deg, #4CAF50, #45a049);
   color: white;
 }
 
-.difficulty-btn.medium {
+.difficulty-btn.Medium {
   background: linear-gradient(135deg, #FF9800, #F57C00);
   color: white;
 }
 
-.difficulty-btn.hard {
+.difficulty-btn.Hard {
   background: linear-gradient(135deg, #F44336, #D32F2F);
   color: white;
 }
 
-.difficulty-btn.easy:hover {
+.difficulty-btn.Easy:hover {
   background: linear-gradient(135deg, #45a049, #3d8b40);
 }
 

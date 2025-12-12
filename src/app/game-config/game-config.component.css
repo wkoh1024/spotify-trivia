@@ -24,8 +24,6 @@ button {
   gap: 0.5rem;
 }
 
-button:not(:disabled) {}
-
 button:hover:not(:disabled) {
   transform: translateY(-3px);
   transition: all 0.3s ease;
@@ -41,4 +39,10 @@ button:disabled {
 
 .sound-effects input {
   width: 1.5rem;
+}
+
+.game-mode-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
