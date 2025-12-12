@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { ConfigService } from '../services/config.service';
 
 @Component({
   selector: 'app-game-config',
@@ -13,7 +14,7 @@ export class GameConfigComponent implements OnInit {
   accessToken: string | null = null;
   user: any = null;
 
-  constructor() {}
+  constructor(private configService: ConfigService) {}
 
   ngOnInit(): void {
     const userData = localStorage.getItem('spotify_user');
@@ -22,10 +23,12 @@ export class GameConfigComponent implements OnInit {
     }
   }
 
+  toggleSoundEffects() {}
 
   async getUserSavedSongs(): Promise<any[]> {
     this.accessToken = localStorage.getItem('spotify_access_token');
-    
+    this.configService.updateConfig({ mode: 'liked-songs' });
+
     if (!this.accessToken) {
       return [];
     }
@@ -41,11 +44,7 @@ export class GameConfigComponent implements OnInit {
         const errorData = await response.json();
         return [];
       }
-
       const data = await response.json();
-      console.log('Saved songs data:', data);
-      console.log('Number of saved songs:', data.items?.length || 0);
-
       localStorage.setItem('game_songs', JSON.stringify(data.items || []));
 
       return data.items || [];
@@ -57,7 +56,8 @@ export class GameConfigComponent implements OnInit {
   async getUSATop50(): Promise<any[]> {
     try {
       this.accessToken = localStorage.getItem('spotify_access_token');
-      
+      this.configService.updateConfig({ mode: 'top-50' });
+
       if (!this.accessToken) {
         return [];
       }
@@ -65,7 +65,6 @@ export class GameConfigComponent implements OnInit {
       const url = `https://api.spotify.com/v1/search?q=${encodeURIComponent(
         'genre:pop year:2025'
       )}&type=track&market=US&limit=50`;
-      console.log('Fetching URL:', url);
 
       const response = await fetch(url, {
         headers: {
@@ -81,19 +80,10 @@ export class GameConfigComponent implements OnInit {
         localStorage.setItem('game_songs', JSON.stringify(formattedTracks));
 
         return formattedTracks;
-      } else {
-        try {
-          const errorData = await response.json();
-          console.log('Error details:', errorData);
-        } catch {
-          console.log('Could not parse error response');
-        }
-      }
+      } 
       return [];
     } catch (error) {
-      console.error('Failed to fetch USA Top 50:', error);
       return [];
     }
   }
-
 }
