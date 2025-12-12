@@ -5,7 +5,6 @@ import { Question } from '../models/question';
 import { GameStateService, GameMode } from '../services/game-state.service';
 import { ConfigService } from '../services/config.service';
 import { TriviaDataService } from '../services/trivia-data.service';
-import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-trivia-game',
@@ -29,12 +28,11 @@ export class TriviaGameComponent implements OnInit {
     private router: Router,
     private gameState: GameStateService,
     private configService: ConfigService,
-    private triviaData: TriviaDataService,
-    private soundService: SoundService
+    private triviaData: TriviaDataService
   ) {}
 
+  // src/app/trivia-game/trivia-game.ts
   ngOnInit(): void {
-    // Get config, with safe defaults
     const config = this.configService.getConfig
       ? this.configService.getConfig()
       : null;
@@ -42,18 +40,11 @@ export class TriviaGameComponent implements OnInit {
     this.mode = (config?.mode ?? 'top-50') as GameMode;
     const desiredCount = config?.numQuestions ?? 3;
 
-    // Get questions synchronously
-    const allQuestions = this.triviaData.getQuestions(this.mode);
+    this.questions = this.triviaData.getQuestions(this.mode, desiredCount);
 
-    const count =
-      desiredCount > 0 && desiredCount <= allQuestions.length
-        ? desiredCount
-        : allQuestions.length;
-
-    this.questions = allQuestions.slice(0, count);
-
-    console.log('Loaded questions (sync):', this.questions);
+    console.log('Loaded questions (from Spotify/mocks):', this.questions);
   }
+
 
   get currentQuestion(): Question {
     return this.questions[this.currentIndex];
@@ -62,7 +53,6 @@ export class TriviaGameComponent implements OnInit {
   selectAnswer(index: number): void {
     if (this.answered) return;
 
-    this.soundService.playClick();
     this.selectedIndex = index;
     this.answered = true;
     this.isCorrect = index === this.currentQuestion.correctIndex;
@@ -73,13 +63,13 @@ export class TriviaGameComponent implements OnInit {
   }
 
   nextQuestion(): void {
-    this.soundService.playClick();
     if (this.currentIndex < this.questions.length - 1) {
       this.currentIndex++;
       this.answered = false;
       this.selectedIndex = null;
       this.isCorrect = null;
     } else {
+      // Save result so Game Over / Leaderboard can use it
       this.gameState.lastResult = {
         score: this.score,
         mode: this.mode,

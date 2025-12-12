@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { SoundService } from '../../services/sound.service';
 
 @Component({
   selector: 'app-button',
@@ -12,9 +11,4 @@ export class Button {
   @Input() cssClass: string = '';
   @Input() buttonText: string = '';
 
-  constructor(private soundService: SoundService) {}
-
-  onButtonClick() {
-    this.soundService.playClick();
-  }
 }

@@ -20,7 +20,6 @@ export class ConfigService {
     return this.config;
   }
 
-  // call this from the game-config component
   updateConfig(partial: Partial<GameConfig>): void {
     this.config = { ...this.config, ...partial };
   }

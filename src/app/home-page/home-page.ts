@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Button } from '../component/button/button';
 import { ConfigService } from '../services/config.service';
-import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-home-page',
@@ -17,18 +16,17 @@ export class HomePage implements OnInit {
   redirectUri = 'http://127.0.0.1:4200/';
   accessToken: string | null = null;
   private codeVerifier: string = '';
-
+  
   constructor(
     private router: Router,
-    private configService: ConfigService,
-    private soundService: SoundService
+    private configService: ConfigService
   ) {}
-
-  playClickSound() {
-    this.soundService.playClick();
-  }
-
+  
   async ngOnInit() {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
     const savedToken = localStorage.getItem('spotify_access_token');
     if (savedToken) {
       this.accessToken = savedToken;
@@ -37,7 +35,7 @@ export class HomePage implements OnInit {
 
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get('code');
-
+    
     if (code) {
       await this.exchangeCodeForToken(code);
     } else if (!savedToken) {
@@ -135,8 +133,8 @@ export class HomePage implements OnInit {
     try {
       const response = await fetch('https://api.spotify.com/v1/me', {
         headers: {
-          Authorization: `Bearer ${this.accessToken}`,
-        },
+          'Authorization': `Bearer ${this.accessToken}`
+        }
       });
 
       if (response.ok) {
@@ -148,3 +146,4 @@ export class HomePage implements OnInit {
     }
   }
 }
+
