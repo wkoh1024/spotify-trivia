@@ -1,0 +1,41 @@
+<div class="trivia-container">
+  <div class="card">
+    <h1>Trivia ({{ mode }})</h1>
+
+    @if (questions.length === 0) {
+      <p>No questions available.</p>
+    } @else {
+      <p>Question {{ currentIndex + 1 }} / {{ questions.length }}</p>
+
+      <h2>{{ currentQuestion.prompt }}</h2>
+
+      <div class="options">
+        @for (option of currentQuestion.options; track $index; let i = $index) {
+          <button
+            (click)="selectAnswer(i)"
+            [class.selected]="i === selectedIndex"
+            [disabled]="answered"
+          >
+            {{ option }}
+          </button>
+        }
+      </div>
+
+      @if (answered) {
+        <p
+          class="feedback"
+          [class.correct]="isCorrect"
+          [class.wrong]="isCorrect === false"
+        >
+          {{ isCorrect ? 'Correct!' : 'Wrong!' }}
+        </p>
+
+        <button (click)="nextQuestion()">
+          {{ currentIndex < questions.length - 1 ? 'Next Question' : 'Finish Quiz' }}
+        </button>
+      }
+
+      <p class="score">Score: {{ score }}</p>
+    }
+  </div>
+</div>
