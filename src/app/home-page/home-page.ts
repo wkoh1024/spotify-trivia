@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Button } from '../component/button/button';
 import { ConfigService } from '../services/config.service';
 
@@ -10,8 +10,8 @@ import { ConfigService } from '../services/config.service';
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
-export class HomePage {
-    user: any = null;
+export class HomePage implements OnInit {
+  user: any = null;
   clientId = '675cd4c286ee4a02a97b4cc6c3fcc6d5';
   redirectUri = 'http://127.0.0.1:4200/';
   accessToken: string | null = null;
@@ -22,12 +22,22 @@ export class HomePage {
     private configService: ConfigService
   ) {}
   
-    async ngOnInit() {
+  async ngOnInit() {
     const savedToken = localStorage.getItem('spotify_access_token');
     if (savedToken) {
       this.accessToken = savedToken;
       await this.getUserProfile();
     }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    
+    if (code) {
+      await this.exchangeCodeForToken(code);
+    } else if (!savedToken) {
+      await this.login();
+    }
+  }
 
   startGame(difficulty: 'easy' | 'medium' | 'hard'): void {
     console.log('starting game', difficulty);
@@ -39,16 +49,6 @@ export class HomePage {
     this.configService.updateConfig({ numQuestions });
 
     this.router.navigate(['/trivia']);
-  }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const code = urlParams.get('code');
-    
-    if (code) {
-      await this.exchangeCodeForToken(code);
-    } else if (!savedToken) {
-      await this.login();
-    }
   }
 
   private generateCodeVerifier(): string {
