@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ConfigService } from '../services/config.service';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-game-config',
@@ -14,7 +15,7 @@ export class GameConfigComponent implements OnInit {
   accessToken: string | null = null;
   user: any = null;
 
-  constructor(private configService: ConfigService) {}
+  constructor(private configService: ConfigService, private soundService: SoundService) {}
 
   ngOnInit(): void {
     const userData = localStorage.getItem('spotify_user');
@@ -23,7 +24,19 @@ export class GameConfigComponent implements OnInit {
     }
   }
 
-  toggleSoundEffects() {}
+  getSoundEnabled() {
+    return this.configService.getConfig().soundEnabled;
+  }
+
+  toggleSoundEffects() {
+    let isSoundEnabled = this.configService.getConfig().soundEnabled;
+    this.configService.updateConfig({ soundEnabled: !isSoundEnabled });
+    console.log(this.configService.getConfig());
+  }
+
+  playClickSound() {
+    this.soundService.playClick();
+  }
 
   async getUserSavedSongs(): Promise<any[]> {
     this.accessToken = localStorage.getItem('spotify_access_token');
@@ -80,7 +93,7 @@ export class GameConfigComponent implements OnInit {
         localStorage.setItem('game_songs', JSON.stringify(formattedTracks));
 
         return formattedTracks;
-      } 
+      }
       return [];
     } catch (error) {
       return [];

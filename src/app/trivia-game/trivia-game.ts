@@ -5,6 +5,7 @@ import { Question } from '../models/question';
 import { GameStateService, GameMode } from '../services/game-state.service';
 import { ConfigService } from '../services/config.service';
 import { TriviaDataService } from '../services/trivia-data.service';
+import { SoundService } from '../services/sound.service';
 
 @Component({
   selector: 'app-trivia-game',
@@ -28,7 +29,8 @@ export class TriviaGameComponent implements OnInit {
     private router: Router,
     private gameState: GameStateService,
     private configService: ConfigService,
-    private triviaData: TriviaDataService
+    private triviaData: TriviaDataService,
+    private soundService: SoundService
   ) {}
 
   ngOnInit(): void {
@@ -60,6 +62,7 @@ export class TriviaGameComponent implements OnInit {
   selectAnswer(index: number): void {
     if (this.answered) return;
 
+    this.soundService.playClick();
     this.selectedIndex = index;
     this.answered = true;
     this.isCorrect = index === this.currentQuestion.correctIndex;
@@ -70,6 +73,7 @@ export class TriviaGameComponent implements OnInit {
   }
 
   nextQuestion(): void {
+    this.soundService.playClick();
     if (this.currentIndex < this.questions.length - 1) {
       this.currentIndex++;
       this.answered = false;
